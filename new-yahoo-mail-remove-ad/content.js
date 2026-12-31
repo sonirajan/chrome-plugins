@@ -88,7 +88,8 @@ function fixYahooLogoLink() {
 // hides inline advertisements in list of emails
 function hideInlineAdsInList() {
     document.querySelectorAll('[data-test-id="virtual-list"] ul li').forEach(li => {
-        if (li.querySelector('a[href*="taboola.com"]')) {
+        if (li.querySelector('a[href*="taboola.com"]') ||
+            li.querySelector('[data-test-id^="gam-native-ad"]')) {
             const inner = li.querySelector('div');
             if (inner) inner.style.setProperty('display', 'none', 'important');
         } else if (li.querySelector('a[data-test-id="search-ad"]')) {
